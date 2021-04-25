@@ -1,4 +1,3 @@
-# Built-in exception mappers
 Here's a list of Exceptions for which this extension provides mappers, along with comparison between `quarkus-resteasy-problem` and raw `quarkus-resteasy-jackson`.
 
 
