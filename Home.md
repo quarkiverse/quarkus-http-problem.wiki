@@ -15,7 +15,7 @@ Thrown by Quarkus.
 
 | quarkus-resteasy-problem | quarkus-resteasy-jackson |
 |-----------------------------------------------|-----------------------------|
-| <pre>HTTP/1.1 400 Bad Request<br>Content-Type: application/problem+json<br><br>{<br>  "status": 400,<br>  "title": "Bad Request",<br>  "detail": "Something is wrong",<br>  "instance": "/resource"<br>}</pre> | <pre>HTTP/1.1 500 Internal Server Error<br>Content-Length: 49<br>validation-exception: true<br>Content-Type: text/plain;charset=UTF-8<br><br>javax.validation.ValidationException: A small one</pre> |
+| <pre>HTTP/1.1 400 Bad Request<br>Content-Type: application/problem+json<br><br>{<br>  "status": 400,<br>  "title": "Bad Request",<br>  "detail": "Something is wrong",<br>  "instance": "/resource"<br>}</pre> | <pre>HTTP/1.1 500 Internal Server Error<br>Content-Length: 49<br>validation-exception: true<br>Content-Type: text/plain;charset=UTF-8<br><br>javax.validation.ValidationException: Something is wrong</pre> |
 
 
 ### `javax.ws.rs.NotFoundException`
