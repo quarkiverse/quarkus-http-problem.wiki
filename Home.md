@@ -62,7 +62,7 @@ throw HttpProblem.builder()
     .withTitle("Business Conflict")
     .withDetail("Some business conflict has happened")
     .withInstance(URI.create("/problem/special-case"))
-    .withHeader("X-RFC7807-Message", message)    
+    .withHeader("X-Custom-Header", "rfc7807-by-example")    
     .with("custom_property", 123)    
     .build();                    
 ```
