@@ -7,7 +7,7 @@ Thrown by Hibernate Validator (`@Valid`)
 
 | quarkus-resteasy-problem | quarkus-resteasy-jackson |
 |-----------------------------------------------|-----------------------------|
-| <pre>HTTP/1.1 400 Bad Request<br>Content-Type: application/problem+json<br><br>{<br>  "status": 400,<br>  "title": "Bad Request",<br>  "instance": "/resource",<br>  "violations" : [{<br>    "field": "search_by",<br>    "in": "query",<br>    "message": "must be longer than 3"<br>  }]<br>}</pre>     | <pre>HTTP/1.1 400 Bad Request<br>validation-exception: true<br>Content-Type: application/json<br><br>{<br>  "exception": null,<br>  "propertyViolations": [],<br>  "classViolations": [],<br>  "parameterViolations": [{ <br>    "constraintType": "PARAMETER",<br>    "path": "throwConstraintViolationException.arg0.key",<br>    "message": "must be greater than or equal to 15",<br>    "value": "10"<br>  }],<br>  "returnValueViolations": []<br>}</pre> |
+| <pre>HTTP/1.1 400 Bad Request<br>Content-Type: application/problem+json<br><br>{<br>  "status": 400,<br>  "title": "Bad Request",<br>  "instance": "/resource",<br>  "violations" : [{<br>    "field": "search_by",<br>    "in": "query",<br>    "message": "must be longer than 3"<br>  }]<br>}</pre>     | <pre>HTTP/1.1 400 Bad Request<br>validation-exception: true<br>Content-Type: application/json<br><br>{<br>  "exception": null,<br>  "propertyViolations": [],<br>  "classViolations": [],<br>  "parameterViolations": [{ <br>    "constraintType": "PARAMETER",<br>    "path": "throwConstraintViolationException.arg0",<br>    "message": "must be longer than 3",<br>    "value": "10"<br>  }],<br>  "returnValueViolations": []<br>}</pre> |
 
 
 ### `javax.validation.ValidationException` 
