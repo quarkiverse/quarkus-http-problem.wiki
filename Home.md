@@ -5,10 +5,27 @@ Here's a list of Exceptions for which this extension provides mappers, along wit
 ### `javax.validation.ConstraintViolationException` 
 Thrown by Hibernate Validator (`@Valid`)
 
-| quarkus-resteasy-problem | quarkus-resteasy-jackson |
-|-----------------------------------------------|-----------------------------|
-| <pre>HTTP/1.1 400 Bad Request<br>Content-Type: application/problem+json<br><br>{<br>  "status": 400,<br>  "title": "Bad Request",<br>  "instance": "/resource",<br>  "violations" : [{<br>    "field": "search_by",<br>    "in": "query",<br>    "message": "must be longer than 3"<br>  }]<br>}</pre>     | <pre>HTTP/1.1 400 Bad Request<br>validation-exception: true<br>Content-Type: application/json<br><br>{<br>  "exception": null,<br>  "propertyViolations": [],<br>  "classViolations": [],<br>  "parameterViolations": [{ <br>    "constraintType": "PARAMETER",<br>    "path": "endpointMethodName.arg0",<br>    "message": "must be longer than 3",<br>    "value": "10"<br>  }],<br>  "returnValueViolations": []<br>}</pre> |
+Given endpoint:
+```java
+GET
+@Path("/hello/{which_continent}")
+@Produces(MediaType.APPLICATION_JSON)
+public String hello(
+        @PathParam("which_continent") @Valid @Length(min = 5) @NotNull String whichContinent,
+        @QueryParam("message") @Valid @Length(min = 15) @NotNull String messageParameter
+) {
+    return "Hello RESTEasy from " + whichContinent + " with message: " + messageParameter;
+}
+```
+When sending this request
+```shell
+curl `http://localhost:8080/hello/asia?message=konichiwa`
+```
 
+Then:
+| quarkus-resteasy-problem (all resteasy versions) | quarkus-resteasy-jackson | quarkus-resteasy-reactive-jackson |
+|--------------------------|--------------------------|-----------------------------------|
+| <pre>HTTP/1.1 400 Bad Request<br>Content-Type: application/problem+json<br><br>{<br>  "status": 400,<br>  "title": "Bad Request",<br>  "instance": "/resource",<br>  "violations" : [<br>    {<br>      "field": "which_continent",<br>      "in": "path",<br>      "message": "length must be between 5 and 2147483647"<br>    },<br>    {<br>      "field": "message",<br>      "in": "query",<br>      "message": "length must be between 15 and 2147483647"<br>    }<br>  ]<br>}</pre>     | <pre>HTTP/1.1 400 Bad Request<br>validation-exception: true<br>Content-Type: application/json<br><br>{<br>  "exception": null,<br>  "propertyViolations": [],<br>  "classViolations": [],<br>  "parameterViolations": [<br>    { <br>      "constraintType": "PARAMETER",<br>      "path": "hello.whichContinent",<br>      "message": "length must be between 5 and 2147483647",<br>      "value": "asia"<br>    },<br>    { <br>      "constraintType": "PARAMETER",<br>      "path": "hello.messageParameter",<br>      "message": "length must be between 15 and 2147483647",<br>      "value": "konichiwa"<br>    }<br>  ],<br>  "returnValueViolations": []<br>}</pre> | <pre>HTTP/1.1 400 Bad Request<br>Content-Type: application/json<br><br>{<br>  "title": "Constraint Violation",<br>  "status": 400,<br>  "violations": [<br>    {<br>      "field": "hello.messageParameter",<br>      "message": "length must be between 15 and 2147483647"<br>    },<br>    {<br>      "field": "hello.whichContinent",<br>      "message": "length must be between 5 and 2147483647"<br>    }<br>  ]<br>}</pre> |
 
 ### `javax.validation.ValidationException` 
 Thrown by Quarkus.
