@@ -7,7 +7,7 @@ Thrown by Hibernate Validator (`@Valid`)
 
 Given:
 ```java
-GET
+@GET
 @Path("/hello/{which_continent}")
 @Produces(MediaType.APPLICATION_JSON)
 public String hello(
