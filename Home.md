@@ -5,7 +5,7 @@ Here's a list of Exceptions for which this extension provides mappers, along wit
 ### `javax.validation.ConstraintViolationException` 
 Thrown by Hibernate Validator (`@Valid`)
 
-Given endpoint:
+Given:
 ```java
 GET
 @Path("/hello/{which_continent}")
@@ -17,7 +17,7 @@ public String hello(
     return "Hello RESTEasy from " + whichContinent + " with message: " + messageParameter;
 }
 ```
-When sending this request
+When
 ```shell
 curl `http://localhost:8080/hello/asia?message=konichiwa`
 ```
