@@ -26,14 +26,6 @@ Then:
 |--------------------------|--------------------------|-----------------------------------|
 | <pre>HTTP/1.1 400 Bad Request<br>Content-Type: application/problem+json<br><br>{<br>  "status": 400,<br>  "title": "Bad Request",<br>  "instance": "/hello/asia",<br>  "violations" : [<br>    {<br>      **"field": "which_continent"**,<br>      **"in": "path"**,<br>      "message": "length must be between 5 and 2147483647"<br>    },<br>    {<br>      **"field": "message"**,<br>      **"in": "query"**,<br>      "message": "length must be between 15 and 2147483647"<br>    }<br>  ]<br>}</pre>     | <pre>HTTP/1.1 400 Bad Request<br>validation-exception: true<br>Content-Type: application/json<br><br>{<br>  "exception": null,<br>  "propertyViolations": [],<br>  "classViolations": [],<br>  "parameterViolations": [<br>    { <br>      "constraintType": "PARAMETER",<br>      "path": "hello.whichContinent",<br>      "message": "length must be between 5 and 2147483647",<br>      "value": "asia"<br>    },<br>    { <br>      "constraintType": "PARAMETER",<br>      "path": "hello.messageParameter",<br>      "message": "length must be between 15 and 2147483647",<br>      "value": "konnichiwa"<br>    }<br>  ],<br>  "returnValueViolations": []<br>}</pre> | <pre>HTTP/1.1 400 Bad Request<br>Content-Type: application/json<br><br>{<br>  "title": "Constraint Violation",<br>  "status": 400,<br>  "violations": [<br>    {<br>      "field": "hello.messageParameter",<br>      "message": "length must be between 15 and 2147483647"<br>    },<br>    {<br>      "field": "hello.whichContinent",<br>      "message": "length must be between 5 and 2147483647"<br>    }<br>  ]<br>}</pre> |
 
-### `javax.validation.ValidationException` 
-Thrown by Quarkus.
-
-| quarkus-resteasy-problem | quarkus-resteasy-jackson |
-|-----------------------------------------------|-----------------------------|
-| <pre>HTTP/1.1 400 Bad Request<br>Content-Type: application/problem+json<br><br>{<br>  "status": 400,<br>  "title": "Bad Request",<br>  "detail": "Something is wrong",<br>  "instance": "/resource"<br>}</pre> | <pre>HTTP/1.1 500 Internal Server Error<br>Content-Length: 49<br>validation-exception: true<br>Content-Type: text/plain;charset=UTF-8<br><br>javax.validation.ValidationException: Something is wrong</pre> |
-
-
 ### `javax.ws.rs.NotFoundException`
 Thrown by RESTeasy.
 
