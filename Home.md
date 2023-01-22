@@ -60,7 +60,7 @@ Thrown by Quarkus if JWT token is missing or invalid.
 
 | quarkus-resteasy-problem     | quarkus-resteasy-jackson |
 |-----------------------------------------------|-----------------------------|
-| <pre>HTTP/1.1 401 Unauthorized<br>Content-Type: application/problem+json<br><br>{<br>  "status": 401,<br>  "title": "Unauthorized",<br>  "instance": "/resource"<br>}</pre> | <pre>HTTP/1.1 401 Unauthorized<br>www-authenticate: Bearer {token}<br>Content-Length: 0</pre> |
+| <pre>HTTP/1.1 401 Unauthorized<br>www-authenticate: Bearer<br>Content-Type: application/problem+json<br><br>{<br>  "status": 401,<br>  "title": "Unauthorized",<br>  "instance": "/resource"<br>}</pre> | <pre>HTTP/1.1 401 Unauthorized<br>www-authenticate: Bearer {token}<br>Content-Length: 0</pre> |
 
 ### `io.quarkus.security.ForbiddenException`
 Thrown by Quarkus when `@RolesAllowed` not satisfied.
