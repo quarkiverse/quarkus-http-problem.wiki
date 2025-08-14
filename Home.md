@@ -61,7 +61,7 @@ Thrown by Quarkus when `@RolesAllowed` not satisfied.
 |-----------------------------------------------|-----------------------------|
 | <pre>HTTP/1.1 403 Forbidden<br>Content-Type: application/problem+json<br><br>{<br>  "status": 403,<br>  "title": "Forbidden",<br>  "instance": "/resource"<br>}</pre> | <pre>HTTP/1.1 403 Forbidden<br>Content-Length: 0</pre> |
 
-### `com.tietoevry.quarkus.resteasy.problem.HttpProblem`
+### `io.quarkiverse.resteasy.problem.HttpProblem`
 Example:
 ```java
 throw HttpProblem.builder()
